@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Binary tree — sample used for traversal examples</title>
+  <style>
+    .node { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.2; }
+    .val { text-anchor: middle; dominant-baseline: central; font-weight: 600; fill: #24292f; }
+    .lbl { text-anchor: middle; fill: #57606a; font-size: 12; }
+    .edge { stroke: #24292f; stroke-width: 1.5; fill: none; }
+  </style>
+  <!-- edges -->
+  <line class="edge" x1="260" y1="55" x2="150" y2="120"/>
+  <line class="edge" x1="260" y1="55" x2="370" y2="120"/>
+  <line class="edge" x1="150" y1="130" x2="80"  y2="200"/>
+  <line class="edge" x1="150" y1="130" x2="220" y2="200"/>
+  <line class="edge" x1="370" y1="130" x2="440" y2="200"/>
+  <!-- nodes -->
+  <circle class="node" cx="260" cy="50"  r="25"/><text class="val" x="260" y="50">1</text>
+  <circle class="node" cx="150" cy="125" r="25"/><text class="val" x="150" y="125">2</text>
+  <circle class="node" cx="370" cy="125" r="25"/><text class="val" x="370" y="125">3</text>
+  <circle class="node" cx="80"  cy="205" r="25"/><text class="val" x="80"  y="205">4</text>
+  <circle class="node" cx="220" cy="205" r="25"/><text class="val" x="220" y="205">5</text>
+  <circle class="node" cx="440" cy="205" r="25"/><text class="val" x="440" y="205">6</text>
+
+  <text class="lbl" x="260" y="270">Height 2, size 6. Leaves: 4, 5, 6.</text>
+</svg>

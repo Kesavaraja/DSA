@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Queue — First In, First Out</title>
+  <style>
+    .cell { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.2; }
+    .val { text-anchor: middle; font-weight: 600; fill: #24292f; }
+    .lbl { text-anchor: middle; fill: #57606a; font-size: 12; }
+    .op { fill: #24292f; font-weight: 600; }
+    .arrow { stroke: #24292f; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#24292f"/>
+    </marker>
+  </defs>
+
+  <g transform="translate(80, 70)">
+    <text class="lbl" x="-40" y="26">front →</text>
+    <rect class="cell" x="0"   y="0" width="80" height="50"/><text class="val" x="40"  y="30">1</text>
+    <rect class="cell" x="80"  y="0" width="80" height="50"/><text class="val" x="120" y="30">2</text>
+    <rect class="cell" x="160" y="0" width="80" height="50"/><text class="val" x="200" y="30">3</text>
+    <rect class="cell" x="240" y="0" width="80" height="50"/><text class="val" x="280" y="30">4</text>
+    <rect class="cell" x="320" y="0" width="80" height="50"/><text class="val" x="360" y="30">5</text>
+    <text class="lbl" x="440" y="26">← back</text>
+
+    <!-- dequeue arrow -->
+    <path class="arrow" d="M-10 -20 L 40 -20 L 40 -5" marker-end="url(#ar3)"/>
+    <text class="op" x="-70" y="-16">dequeue() → 1</text>
+
+    <!-- enqueue arrow -->
+    <path class="arrow" d="M420 -20 L 360 -20 L 360 -5" marker-end="url(#ar3)"/>
+    <text class="op" x="430" y="-16">enqueue(6)</text>
+
+    <text class="lbl" x="200" y="90">Add at back. Remove from front. Both O(1) with a proper implementation.</text>
+  </g>
+</svg>

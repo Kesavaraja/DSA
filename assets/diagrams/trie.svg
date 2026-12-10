@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Trie storing {cat, car, care, dog}</title>
+  <style>
+    .node { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.2; }
+    .end { fill: #dafbe1; stroke: #1a7f37; stroke-width: 2; }
+    .val { text-anchor: middle; dominant-baseline: central; font-weight: 600; fill: #24292f; }
+    .edge-lbl { text-anchor: middle; fill: #0969da; font-family: monospace; font-size: 12; }
+    .edge { stroke: #24292f; stroke-width: 1.4; fill: none; }
+    .lbl { fill: #57606a; font-size: 12; }
+  </style>
+
+  <!-- root -->
+  <circle class="node" cx="310" cy="40" r="18"/><text class="val" x="310" y="40">.</text>
+
+  <!-- c branch -->
+  <line class="edge" x1="310" y1="55" x2="180" y2="105"/><text class="edge-lbl" x="230" y="80">c</text>
+  <circle class="node" cx="180" cy="120" r="18"/><text class="val" x="180" y="120">c</text>
+
+  <line class="edge" x1="180" y1="135" x2="180" y2="185"/><text class="edge-lbl" x="195" y="163">a</text>
+  <circle class="node" cx="180" cy="200" r="18"/><text class="val" x="180" y="200">a</text>
+
+  <!-- t (end) -->
+  <line class="edge" x1="180" y1="215" x2="120" y2="265"/><text class="edge-lbl" x="140" y="240">t</text>
+  <circle class="end"  cx="120" cy="280" r="18"/><text class="val" x="120" y="280">t✓</text>
+
+  <!-- r (end) -->
+  <line class="edge" x1="180" y1="215" x2="240" y2="265"/><text class="edge-lbl" x="220" y="240">r</text>
+  <circle class="end"  cx="240" cy="280" r="18"/><text class="val" x="240" y="280">r✓</text>
+
+  <!-- e (end) under r -->
+  <line class="edge" x1="240" y1="295" x2="240" y2="340"/><text class="edge-lbl" x="255" y="320">e</text>
+  <circle class="end"  cx="240" cy="355" r="18"/><text class="val" x="240" y="355">e✓</text>
+
+  <!-- d branch -->
+  <line class="edge" x1="310" y1="55" x2="440" y2="105"/><text class="edge-lbl" x="390" y="80">d</text>
+  <circle class="node" cx="440" cy="120" r="18"/><text class="val" x="440" y="120">d</text>
+
+  <line class="edge" x1="440" y1="135" x2="440" y2="185"/><text class="edge-lbl" x="455" y="163">o</text>
+  <circle class="node" cx="440" cy="200" r="18"/><text class="val" x="440" y="200">o</text>
+
+  <line class="edge" x1="440" y1="215" x2="440" y2="265"/><text class="edge-lbl" x="455" y="243">g</text>
+  <circle class="end"  cx="440" cy="280" r="18"/><text class="val" x="440" y="280">g✓</text>
+
+  <text class="lbl" x="20" y="390">Green = isEnd. Words stored: cat · car · care · dog. Shared prefix "ca" is stored once.</text>
+</svg>

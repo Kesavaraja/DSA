@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>AVL right rotation</title>
+  <style>
+    .node { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.2; }
+    .val { text-anchor: middle; dominant-baseline: central; font-weight: 600; fill: #24292f; }
+    .stub { fill: #eaeef2; stroke: #57606a; stroke-width: 1; stroke-dasharray: 3 3; }
+    .stub-lbl { text-anchor: middle; fill: #57606a; font-style: italic; }
+    .edge { stroke: #24292f; stroke-width: 1.5; fill: none; }
+    .arr { stroke: #1a7f37; stroke-width: 2; fill: none; }
+    .caption { text-anchor: middle; fill: #57606a; font-size: 12; }
+    .op { text-anchor: middle; fill: #1a7f37; font-weight: 600; }
+  </style>
+
+  <!-- Before -->
+  <g transform="translate(0, 20)">
+    <text class="caption" x="150" y="0">before</text>
+    <line class="edge" x1="180" y1="40" x2="110" y2="110"/>
+    <line class="edge" x1="180" y1="40" x2="230" y2="110"/>
+    <line class="edge" x1="110" y1="120" x2="60"  y2="190"/>
+    <line class="edge" x1="110" y1="120" x2="150" y2="190"/>
+
+    <circle class="node" cx="180" cy="35"  r="22"/><text class="val" x="180" y="35">y</text>
+    <circle class="node" cx="110" cy="115" r="22"/><text class="val" x="110" y="115">x</text>
+    <circle class="stub" cx="230" cy="115" r="22"/><text class="stub-lbl" x="230" y="115">C</text>
+    <circle class="stub" cx="60"  cy="195" r="22"/><text class="stub-lbl" x="60"  y="195">A</text>
+    <circle class="stub" cx="150" cy="195" r="22"/><text class="stub-lbl" x="150" y="195">B</text>
+  </g>
+
+  <!-- Arrow -->
+  <g>
+    <path class="arr" d="M330 130 L 410 130" marker-end="url(#arrEnd)"/>
+    <text class="op" x="370" y="120">right rotate on y</text>
+  </g>
+  <defs>
+    <marker id="arrEnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/>
+    </marker>
+  </defs>
+
+  <!-- After -->
+  <g transform="translate(440, 20)">
+    <text class="caption" x="150" y="0">after</text>
+    <line class="edge" x1="150" y1="40" x2="80"  y2="110"/>
+    <line class="edge" x1="150" y1="40" x2="220" y2="110"/>
+    <line class="edge" x1="220" y1="120" x2="170" y2="190"/>
+    <line class="edge" x1="220" y1="120" x2="270" y2="190"/>
+
+    <circle class="node" cx="150" cy="35"  r="22"/><text class="val" x="150" y="35">x</text>
+    <circle class="stub" cx="80"  cy="115" r="22"/><text class="stub-lbl" x="80"  y="115">A</text>
+    <circle class="node" cx="220" cy="115" r="22"/><text class="val" x="220" y="115">y</text>
+    <circle class="stub" cx="170" cy="195" r="22"/><text class="stub-lbl" x="170" y="195">B</text>
+    <circle class="stub" cx="270" cy="195" r="22"/><text class="stub-lbl" x="270" y="195">C</text>
+  </g>
+
+  <text class="caption" x="360" y="290">BST invariant preserved: A &lt; x &lt; B &lt; y &lt; C.</text>
+  <text class="caption" x="360" y="310">The tree got shorter on the left. Constant-time local surgery.</text>
+</svg>

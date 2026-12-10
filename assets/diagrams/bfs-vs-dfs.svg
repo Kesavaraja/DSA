@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>BFS vs DFS traversal order on the same graph</title>
+  <style>
+    .node { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.2; }
+    .n1 { fill: #dafbe1; stroke: #1a7f37; stroke-width: 2; }
+    .n2 { fill: #fff8c5; stroke: #9a6700; stroke-width: 2; }
+    .n3 { fill: #ffebe9; stroke: #cf222e; stroke-width: 2; }
+    .val { text-anchor: middle; dominant-baseline: central; font-weight: 600; fill: #24292f; }
+    .edge { stroke: #24292f; stroke-width: 1.5; fill: none; }
+    .title { font-weight: 700; fill: #24292f; font-size: 14; }
+    .caption { fill: #57606a; font-size: 12; }
+    .seq { font-family: monospace; fill: #0969da; font-size: 13; }
+  </style>
+
+  <!-- BFS -->
+  <g transform="translate(20, 20)">
+    <text class="title" x="130" y="0">BFS (queue) — rings from start</text>
+
+    <line class="edge" x1="150" y1="45" x2="70"  y2="120"/>
+    <line class="edge" x1="150" y1="45" x2="230" y2="120"/>
+    <line class="edge" x1="70"  y1="125" x2="30"  y2="200"/>
+    <line class="edge" x1="70"  y1="125" x2="110" y2="200"/>
+    <line class="edge" x1="230" y1="125" x2="190" y2="200"/>
+    <line class="edge" x1="230" y1="125" x2="270" y2="200"/>
+
+    <circle class="n1" cx="150" cy="40"  r="22"/><text class="val" x="150" y="40">A</text>
+    <circle class="n2" cx="70"  cy="125" r="22"/><text class="val" x="70"  y="125">B</text>
+    <circle class="n2" cx="230" cy="125" r="22"/><text class="val" x="230" y="125">C</text>
+    <circle class="n3" cx="30"  cy="205" r="22"/><text class="val" x="30"  y="205">D</text>
+    <circle class="n3" cx="110" cy="205" r="22"/><text class="val" x="110" y="205">E</text>
+    <circle class="n3" cx="190" cy="205" r="22"/><text class="val" x="190" y="205">F</text>
+    <circle class="n3" cx="270" cy="205" r="22"/><text class="val" x="270" y="205">G</text>
+
+    <text class="seq" x="70" y="260">visit order: A · B · C · D · E · F · G</text>
+    <text class="caption" x="70" y="280">shortest hops in unweighted graphs.</text>
+  </g>
+
+  <!-- DFS -->
+  <g transform="translate(380, 20)">
+    <text class="title" x="130" y="0">DFS (stack) — deep before wide</text>
+
+    <line class="edge" x1="150" y1="45" x2="70"  y2="120"/>
+    <line class="edge" x1="150" y1="45" x2="230" y2="120"/>
+    <line class="edge" x1="70"  y1="125" x2="30"  y2="200"/>
+    <line class="edge" x1="70"  y1="125" x2="110" y2="200"/>
+    <line class="edge" x1="230" y1="125" x2="190" y2="200"/>
+    <line class="edge" x1="230" y1="125" x2="270" y2="200"/>
+
+    <circle class="n1" cx="150" cy="40"  r="22"/><text class="val" x="150" y="40">A</text>
+    <circle class="n2" cx="70"  cy="125" r="22"/><text class="val" x="70"  y="125">B</text>
+    <circle class="n3" cx="230" cy="125" r="22"/><text class="val" x="230" y="125">C</text>
+    <circle class="n2" cx="30"  cy="205" r="22"/><text class="val" x="30"  y="205">D</text>
+    <circle class="n2" cx="110" cy="205" r="22"/><text class="val" x="110" y="205">E</text>
+    <circle class="n3" cx="190" cy="205" r="22"/><text class="val" x="190" y="205">F</text>
+    <circle class="n3" cx="270" cy="205" r="22"/><text class="val" x="270" y="205">G</text>
+
+    <text class="seq" x="70" y="260">visit order: A · B · D · E · C · F · G</text>
+    <text class="caption" x="70" y="280">used for cycles, topo sort, backtracking.</text>
+  </g>
+</svg>

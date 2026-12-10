@@ -1,0 +1,17 @@
+{
+  "name": "dsa-code",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Runnable reference implementations for the DSA book",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "tsx"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}

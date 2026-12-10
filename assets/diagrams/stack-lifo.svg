@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Stack — Last In, First Out</title>
+  <style>
+    .cell { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.2; }
+    .val { text-anchor: middle; font-weight: 600; fill: #24292f; }
+    .lbl { text-anchor: middle; fill: #57606a; font-size: 12; }
+    .op { font-weight: 600; fill: #24292f; text-anchor: middle; }
+    .arrow { stroke: #24292f; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#24292f"/>
+    </marker>
+  </defs>
+
+  <!-- Stack after push(1), push(2), push(3) -->
+  <g transform="translate(70, 40)">
+    <text class="op" x="50" y="-15">push(1..3)</text>
+    <rect class="cell" x="0" y="80" width="100" height="40"/><text class="val" x="50" y="106">1</text>
+    <rect class="cell" x="0" y="40" width="100" height="40"/><text class="val" x="50" y="66">2</text>
+    <rect class="cell" x="0" y="0"  width="100" height="40"/><text class="val" x="50" y="26">3</text>
+    <text class="lbl" x="130" y="26">← top</text>
+    <text class="lbl" x="50" y="140">size = 3</text>
+  </g>
+
+  <!-- pop() -->
+  <g transform="translate(280, 40)">
+    <text class="op" x="50" y="-15">pop() → 3</text>
+    <rect class="cell" x="0" y="80" width="100" height="40"/><text class="val" x="50" y="106">1</text>
+    <rect class="cell" x="0" y="40" width="100" height="40"/><text class="val" x="50" y="66">2</text>
+    <rect x="0" y="0" width="100" height="40" fill="none" stroke="#24292f" stroke-dasharray="4 3" stroke-width="1.2"/>
+    <text class="val" x="50" y="26" fill="#8250df">removed</text>
+    <text class="lbl" x="130" y="66">← top</text>
+    <text class="lbl" x="50" y="140">size = 2</text>
+  </g>
+
+  <!-- peek -->
+  <g transform="translate(490, 40)">
+    <text class="op" x="50" y="-15">peek() → 2</text>
+    <rect class="cell" x="0" y="80" width="100" height="40"/><text class="val" x="50" y="106">1</text>
+    <rect class="cell" x="0" y="40" width="100" height="40" fill="#fff8c5"/>
+    <text class="val" x="50" y="66">2</text>
+    <text class="lbl" x="130" y="66">← top (kept)</text>
+    <text class="lbl" x="50" y="140">size = 2</text>
+  </g>
+
+  <text class="lbl" x="320" y="220">Push adds at the top. Pop removes from the top. Peek reads it. All O(1).</text>
+</svg>

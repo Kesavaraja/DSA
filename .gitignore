@@ -1,0 +1,6 @@
+node_modules/
+build/pdf/*.pdf
+build/web/.next/
+build/web/out/
+.DS_Store
+*.log

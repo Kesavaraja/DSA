@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>DP grid — unique paths from top-left to bottom-right</title>
+  <style>
+    .cell { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.2; }
+    .start { fill: #dafbe1; stroke: #1a7f37; stroke-width: 2; }
+    .end { fill: #fff8c5; stroke: #9a6700; stroke-width: 2; }
+    .val { text-anchor: middle; dominant-baseline: central; font-weight: 600; fill: #24292f; }
+    .lbl { fill: #24292f; font-weight: 600; }
+    .caption { fill: #57606a; font-size: 12; }
+    .code { font-family: monospace; fill: #0969da; font-size: 12; }
+  </style>
+
+  <g transform="translate(60, 40)">
+    <!-- 4x4 grid of dp values -->
+    <!-- row 0: all 1 -->
+    <rect class="start" x="0"   y="0" width="70" height="60"/><text class="val" x="35"  y="30">1</text>
+    <rect class="cell"  x="70"  y="0" width="70" height="60"/><text class="val" x="105" y="30">1</text>
+    <rect class="cell"  x="140" y="0" width="70" height="60"/><text class="val" x="175" y="30">1</text>
+    <rect class="cell"  x="210" y="0" width="70" height="60"/><text class="val" x="245" y="30">1</text>
+    <!-- row 1 -->
+    <rect class="cell" x="0"   y="60" width="70" height="60"/><text class="val" x="35"  y="90">1</text>
+    <rect class="cell" x="70"  y="60" width="70" height="60"/><text class="val" x="105" y="90">2</text>
+    <rect class="cell" x="140" y="60" width="70" height="60"/><text class="val" x="175" y="90">3</text>
+    <rect class="cell" x="210" y="60" width="70" height="60"/><text class="val" x="245" y="90">4</text>
+    <!-- row 2 -->
+    <rect class="cell" x="0"   y="120" width="70" height="60"/><text class="val" x="35"  y="150">1</text>
+    <rect class="cell" x="70"  y="120" width="70" height="60"/><text class="val" x="105" y="150">3</text>
+    <rect class="cell" x="140" y="120" width="70" height="60"/><text class="val" x="175" y="150">6</text>
+    <rect class="cell" x="210" y="120" width="70" height="60"/><text class="val" x="245" y="150">10</text>
+    <!-- row 3 -->
+    <rect class="cell" x="0"   y="180" width="70" height="60"/><text class="val" x="35"  y="210">1</text>
+    <rect class="cell" x="70"  y="180" width="70" height="60"/><text class="val" x="105" y="210">4</text>
+    <rect class="cell" x="140" y="180" width="70" height="60"/><text class="val" x="175" y="210">10</text>
+    <rect class="end"  x="210" y="180" width="70" height="60"/><text class="val" x="245" y="210">20</text>
+  </g>
+
+  <text class="code" x="60" y="300">dp[r][c] = dp[r-1][c] + dp[r][c-1]</text>
+  <text class="caption" x="60" y="322">Base: top row and left column filled with 1 (only one way to reach).</text>
+  <text class="caption" x="60" y="340">Answer for a 4×4 grid: 20 unique paths from start (green) to end (yellow).</text>
+  <text class="caption" x="60" y="358">O(m·n) time and space. Space reducible to O(min(m,n)) with a rolling row.</text>
+</svg>

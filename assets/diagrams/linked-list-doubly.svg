@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Doubly linked list — prev + value + next</title>
+  <style>
+    .box { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.2; }
+    .val { text-anchor: middle; font-weight: 600; fill: #24292f; }
+    .ptr { text-anchor: middle; font-family: monospace; fill: #0969da; font-size: 12; }
+    .lbl { text-anchor: middle; fill: #57606a; font-size: 12; }
+    .arrow { stroke: #24292f; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#24292f"/>
+    </marker>
+  </defs>
+
+  <g transform="translate(30, 60)">
+    <!-- 3 nodes: prev | value | next -->
+    <g>
+      <rect class="box" x="0" y="0" width="180" height="50"/>
+      <line x1="55" y1="0" x2="55" y2="50" stroke="#24292f" stroke-width="1"/>
+      <line x1="125" y1="0" x2="125" y2="50" stroke="#24292f" stroke-width="1"/>
+      <text class="ptr" x="27" y="30">null</text>
+      <text class="val" x="90" y="30">42</text>
+      <text class="ptr" x="152" y="30">next</text>
+      <text class="lbl" x="90" y="72">head</text>
+    </g>
+    <g transform="translate(220,0)">
+      <rect class="box" x="0" y="0" width="180" height="50"/>
+      <line x1="55" y1="0" x2="55" y2="50" stroke="#24292f" stroke-width="1"/>
+      <line x1="125" y1="0" x2="125" y2="50" stroke="#24292f" stroke-width="1"/>
+      <text class="ptr" x="27" y="30">prev</text>
+      <text class="val" x="90" y="30">17</text>
+      <text class="ptr" x="152" y="30">next</text>
+    </g>
+    <g transform="translate(440,0)">
+      <rect class="box" x="0" y="0" width="180" height="50"/>
+      <line x1="55" y1="0" x2="55" y2="50" stroke="#24292f" stroke-width="1"/>
+      <line x1="125" y1="0" x2="125" y2="50" stroke="#24292f" stroke-width="1"/>
+      <text class="ptr" x="27" y="30">prev</text>
+      <text class="val" x="90" y="30">9</text>
+      <text class="ptr" x="152" y="30">null</text>
+      <text class="lbl" x="90" y="72">tail</text>
+    </g>
+
+    <!-- forward arrows (top) -->
+    <path class="arrow" d="M180 15 C 200 15 200 15 220 15" marker-end="url(#arr2)"/>
+    <path class="arrow" d="M400 15 C 420 15 420 15 440 15" marker-end="url(#arr2)"/>
+
+    <!-- backward arrows (bottom) -->
+    <path class="arrow" d="M220 40 C 200 40 200 40 180 40" marker-end="url(#arr2)"/>
+    <path class="arrow" d="M440 40 C 420 40 420 40 400 40" marker-end="url(#arr2)"/>
+  </g>
+</svg>

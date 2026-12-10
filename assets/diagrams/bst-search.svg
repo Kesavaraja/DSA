@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>BST search — descend by comparison</title>
+  <style>
+    .node { fill: #f6f8fa; stroke: #24292f; stroke-width: 1.2; }
+    .path { fill: #dafbe1; stroke: #1a7f37; stroke-width: 2; }
+    .val { text-anchor: middle; dominant-baseline: central; font-weight: 600; fill: #24292f; }
+    .lbl { text-anchor: middle; fill: #57606a; font-size: 12; }
+    .edge { stroke: #24292f; stroke-width: 1.5; fill: none; }
+    .step { text-anchor: start; fill: #1a7f37; font-size: 12; font-family: monospace; }
+    .target { fill: #ffebe9; stroke: #cf222e; stroke-width: 2; }
+  </style>
+
+  <!-- BST edges -->
+  <line class="edge" x1="310" y1="55" x2="180" y2="130"/>
+  <line class="edge" x1="310" y1="55" x2="440" y2="130"/>
+  <line class="edge" x1="180" y1="140" x2="110" y2="220"/>
+  <line class="edge" x1="180" y1="140" x2="250" y2="220"/>
+  <line class="edge" x1="440" y1="140" x2="380" y2="220"/>
+  <line class="edge" x1="440" y1="140" x2="510" y2="220"/>
+
+  <!-- nodes -->
+  <circle class="path" cx="310" cy="50"  r="26"/><text class="val" x="310" y="50">50</text>
+  <circle class="path" cx="180" cy="135" r="26"/><text class="val" x="180" y="135">30</text>
+  <circle class="node" cx="440" cy="135" r="26"/><text class="val" x="440" y="135">70</text>
+  <circle class="node" cx="110" cy="225" r="26"/><text class="val" x="110" y="225">20</text>
+  <circle class="target" cx="250" cy="225" r="26"/><text class="val" x="250" y="225">40</text>
+  <circle class="node" cx="380" cy="225" r="26"/><text class="val" x="380" y="225">60</text>
+  <circle class="node" cx="510" cy="225" r="26"/><text class="val" x="510" y="225">80</text>
+
+  <!-- annotations -->
+  <text class="step" x="20" y="280">search(40):</text>
+  <text class="step" x="20" y="300">  50 → go left  (40 &lt; 50)</text>
+  <text class="step" x="20" y="320">  30 → go right (40 &gt; 30)</text>
+  <text class="step" x="380" y="300">  40 → found in 3 steps (log₂ 7 ≈ 3).</text>
+</svg>
